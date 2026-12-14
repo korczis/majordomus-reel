@@ -16,6 +16,9 @@
 //   node site/test.mjs https://...        -> tests the live site
 //   LINKS=0 node site/test.mjs            -> skips the outbound link check
 //   ONLY=phone node site/test.mjs         -> one format's device, no width sweep (a quick rerun)
+//
+// A failed request is a failure unless site/aborts.mjs says the browser aborted it on purpose: a
+// video range request, or a poster the viewer replaced, fetched again here and served as a JPEG.
 import { createServer } from 'node:http';
 import { createReadStream, statSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname, extname } from 'node:path';
@@ -23,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 import { length, messageWords } from './view.mjs';
 import { jpegSize } from './seo.mjs';
+import { classify, posterServed, posterUrls } from './aborts.mjs';
 
 const SITE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(SITE);
@@ -124,6 +128,11 @@ const others = await Promise.all((data.languages || []).filter((l) => l.id !== d
   messages: JSON.parse(readFileSync(join(ROOT, 'lang', `${l.id}.json`), 'utf8')).site || {} })));
 // a route's language: the first segment of its path, if it is a language's home
 const langOf = (path) => others.find((l) => path.startsWith(l.home))?.id || data.lang;
+// every language's posters, for the aborted-poster exemption (site/aborts.mjs)
+const POSTERS = Object.fromEntries([[data.lang, posterUrls(data, BASE)],
+  ...others.map((l) => [l.id, posterUrls(l.data, BASE)])]);
+const routeOf = (href) => new URL(href).pathname.slice(new URL(BASE).pathname.length);
+let postersExempted = 0;
 // the browser's languages, as navigator.languages says them
 const PREFER = { en: ['en-US', 'en'], cs: ['cs-CZ', 'cs'] };
 const prefer = (lang) => PREFER[lang] || [lang];
@@ -151,20 +160,37 @@ const open = async (viewport, path = '', { reduce = false, languages = prefer(la
     if (choice) try { localStorage.setItem(key, choice); } catch { /* none */ }
   }, languages, KEY, stored);
   const errors = [];
+  // the posters fetched again before the errors are counted (settled())
+  errors.pending = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${m.text()} ${m.location()?.url || ''}`); });
   page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
   page.on('requestfailed', (r) => {
-    const aborted = r.failure()?.errorText === 'net::ERR_ABORTED';
-    if (!(aborted && (r.resourceType() === 'media' || /\.mp4$/.test(r.url())))) {
-      errors.push(`failed ${r.url()} ${r.failure()?.errorText}`);
+    // an aborted video range request is how a browser stops buffering, not a failure; an aborted
+    // poster of the page's own language is one the viewer replaced on a real network, tolerated
+    // only once a fetch of it answers 200 image/jpeg (site/aborts.mjs, owner's decision 2026-12-14)
+    const failure = { url: r.url(), errorText: r.failure()?.errorText, resourceType: r.resourceType() };
+    const kind = classify(failure, POSTERS[langOf(routeOf(page.url()))]);
+    if (kind === 'media') return;
+    if (kind === 'poster') {
+      errors.pending.push(posterServed(failure.url).then((wrong) => {
+        if (wrong) errors.push(`failed ${failure.url} ${failure.errorText}, and ${wrong}`);
+        else postersExempted++;
+      }));
+      return;
     }
+    errors.push(`failed ${failure.url} ${failure.errorText}`);
   });
   await page.setViewport(viewport);
   if (reduce) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.goto(new URL(path, BASE).href, { waitUntil: 'networkidle2', timeout: 60000 });
   await settle(page, () => document.documentElement.dataset.ready === '1');
   return { page, errors };
+};
+// the errors once every aborted poster has been fetched again
+const settled = async (errors) => {
+  for (let i = 0; i < errors.pending.length; i++) await errors.pending[i];
+  return errors;
 };
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
@@ -182,6 +208,7 @@ for (const w of process.env.ONLY ? [] : WIDTHS) {
     await settle(page, () => !document.getElementById('viewer').classList.contains('hidden'));
     const overOpen = await overflow(page);
     check(overOpen <= 0, `${w}px /${path}: no horizontal overflow with the viewer open (${overOpen}px over)`);
+    await settled(errors);
     check(errors.length === 0, `${w}px /${path}: no console error or failed request${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
     await page.close();
   }
@@ -351,6 +378,7 @@ for (const f of FORMATS.filter((x) => !process.env.ONLY || x.id === process.env.
       && document.getElementById('player').currentSrc.includes('/film-'), t)) moments++;
   }
   check(moments === seekLinks.length, `${tag}: ${moments}/${seekLinks.length} use-case moments open the film there`);
+  await settled(errors);
   check(errors.length === 0, `${tag}: no console error or failed request${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   await page.close();
 }
@@ -403,6 +431,7 @@ for (const l of others) {
       h1: document.querySelector('h1')?.textContent.trim() }));
     check(meta.lang === l.id && meta.current === l.id, `${device} /${path}: <html lang="${meta.lang}">, the switcher marks ${meta.current}`);
     if (path === story.page) check(meta.h1 === story.title, `${device} /${path}: its h1 is its ${l.id} title (${meta.h1})`);
+    await settled(errors);
     check(errors.length === 0, `${device} /${path}: no console error or failed request${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
     await page.close();
   }
@@ -419,6 +448,7 @@ for (const l of others) {
     await ready(page);
     const back = await page.evaluate(() => location.pathname + location.search);
     check(back.endsWith(`/${en.page}?t=12`), `the switcher moves back to /${en.page}?t=12 (got ${back})`);
+    await settled(errors);
     check(errors.length === 0, `the switcher: no console error${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
     await page.close();
   }
@@ -536,6 +566,7 @@ for (const l of others) {
 await browser.close();
 server?.close();
 passes.forEach((p) => console.log(`ok   ${p}`));
+if (postersExempted) console.log(`note ${postersExempted} aborted poster request(s) tolerated: each poster answered 200 image/jpeg`);
 failures.forEach((f) => console.log(`FAIL ${f}`));
 console.log(failures.length ? `test: ${failures.length} failure(s), ${passes.length} passed`
   : `test: all ${passes.length} checks passed`);

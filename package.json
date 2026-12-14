@@ -21,6 +21,7 @@
     "deploy": "site/deploy.sh",
     "i18n": "node i18n.mjs --check",
     "quality": "node quality.mjs --check",
+    "test:unit": "node --test site/aborts.test.mjs",
     "gates": "node facts.mjs --check && node i18n.mjs --check && node quality.mjs --check",
     "verify": "node facts.mjs --check && node i18n.mjs --check && node quality.mjs --check && site/verify.sh"
   },
