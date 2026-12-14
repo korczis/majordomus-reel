@@ -65,7 +65,11 @@ shown=$(printf '%s' "$page" | sed -n 's/.*data-majordomus-version="\([^"]*\)".*/
 pending=$(printf '%s' "$page" | sed -n 's/.*data-majordomus-pending="\([^"]*\)".*/\1/p' | head -1)
 [ -n "$shown" ] || { echo "the page names no Majordomus release its facts come from" >&2; exit 1; }
 [ "$pending" != true ] || { echo "the page states Majordomus $shown, release pending: tag it, rebuild, deploy" >&2; exit 1; }
-latest=$(curl -fsSL https://api.github.com/repos/korczis/prismatic-majordomus/releases/latest \
+# with GH_TOKEN set (the Verify production job) the API is asked as that token: an anonymous call
+# from a shared CI runner hits the per-address rate limit
+auth=()
+[ -z "${GH_TOKEN:-}" ] || auth=(-H "Authorization: Bearer $GH_TOKEN")
+latest=$(curl -fsSL ${auth[@]+"${auth[@]}"} https://api.github.com/repos/korczis/prismatic-majordomus/releases/latest \
   | sed -n 's/^  "tag_name": "v\{0,1\}\([^"]*\)".*/\1/p')
 [ -n "$latest" ] || { echo "cannot read the latest Majordomus release" >&2; exit 1; }
 [ "$shown" = "$latest" ] || {

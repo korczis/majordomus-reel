@@ -1,0 +1,66 @@
+# Verify production (project.reel-site-is-derived): the live site at https://korczis.github.io/
+# majordomus-reel/, checked in a real browser on the trunk commit it serves. site/deploy.sh
+# dispatches it after a deploy of origin/main's head; it can be dispatched by hand on main too.
+# The owner's hub (korczis.github.io scripts/deployed.mjs) reads this job by its name on the commit
+# production serves: keep the name "Verify production".
+name: Verify production
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: verify-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify production
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # up to 30 min of waiting for the Pages build, about 2 min of HTTP checks and 2 to 5 min of
+    # browser checks (117 s measured from a workstation), plus headroom
+    timeout-minutes: 45
+    env:
+      URL: https://korczis.github.io/majordomus-reel/
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait until production serves this commit
+        id: served
+        run: site/await-production.sh "$GITHUB_SHA"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Install the locked dependencies (puppeteer-core drives the runner's Google Chrome)
+        run: yarn install --frozen-lockfile
+
+      - name: Unit tests of the check itself
+        run: yarn test:unit
+
+      - name: Media, SEO and release over HTTP
+        run: site/verify.sh
+
+      # Ubuntu 24.04 restricts unprivileged user namespaces, which Chrome's sandbox uses
+      - name: Allow Chrome's sandbox
+        if: ${{ !cancelled() && steps.served.outcome == 'success' }}
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      # runs even when the HTTP checks failed, so every finding of a run is reported at once
+      - name: The live site in a browser
+        if: ${{ !cancelled() && steps.served.outcome == 'success' }}
+        run: CHROME="$(command -v google-chrome)" node site/test.mjs "$URL"
+
+      # a redeploy during the checks voids them: production must still be the gh-pages commit
+      - name: Production did not move during the checks
+        if: ${{ !cancelled() && steps.served.outcome == 'success' }}
+        env:
+          PAGES_SHA: ${{ steps.served.outputs.pages_sha }}
+        run: site/await-production.sh "$GITHUB_SHA"
