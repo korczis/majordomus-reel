@@ -80,6 +80,16 @@ No validator of the Majordomus executable decides this, so the rule carries no
   the templates or the README;
 - `site/verify.sh` (exit 1): the live site misses a route, a video that seeks, a poster or a
   share picture, or names a release that is not the latest.
+- **Verify production** (`.github/workflows/verify-production.yml`, a job of that exact name,
+  read by the owner's hub on the commit production serves): `site/verify.sh` and
+  `node site/test.mjs <live site>` in a real browser, on the trunk commit that the `gh-pages`
+  head names and GitHub Pages has built (`site/await-production.sh`, bounded at 30 minutes), void
+  when production moves during it. `site/deploy.sh` dispatches it after deploying `origin/main`'s
+  head (`site/dispatch-verify.sh`). A deploy is done when this job passed on its commit.
+- `site/test.mjs` tolerates an aborted request only as `site/aborts.mjs` decides: a video range
+  request, or a poster of the page's language that a fetch confirms as 200 `image/jpeg` (owner's
+  decision, 2026-12-14); every other aborted image fails. `yarn test:unit` (the Unit tests
+  workflow) tests that filter and the Verify production scripts.
 
-A task's `--verify-command` runs `node facts.mjs --check`, `node site/test.mjs` and
-`site/verify.sh`.
+A task's `--verify-command` runs `node facts.mjs --check`, `yarn test:unit`, `node site/test.mjs`
+and `site/verify.sh`.

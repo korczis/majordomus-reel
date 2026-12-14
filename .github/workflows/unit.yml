@@ -1,0 +1,24 @@
+# The site's own scripts that need no render and no network: the aborted-request exemption of the
+# browser gate (site/aborts.mjs) and the Verify production plumbing (site/await-production.sh,
+# site/dispatch-verify.sh), on every pull request and on main.
+name: Unit tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: yarn test:unit
