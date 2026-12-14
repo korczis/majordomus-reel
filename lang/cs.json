@@ -1263,6 +1263,11 @@
         "title": "Používat nástroj jen pro sebe ve sdíleném repozitáři a navrhnout ho týmu, až se osvědčí",
         "summary": "Jeden přepínač nainstaluje tutéž vrstvu jen pro vás: žádný sledovaný soubor se nezmění, do .gitignore se nic nepřidá, git status vypadá stejně — příkaz to ověří — a další příkaz předá vrstvu týmu."
       },
+      "widen-a-scope-the-work-outgrew": {
+        "source": "0096bd12e7",
+        "title": "Rozšířit rozsah, ze kterého práce vyrostla, a říct proč",
+        "summary": "Změna dopadne mimo rozsah, který si úkol nárokoval; místo uzavření úkolu se rozsah rozšíří s uvedeným důvodem a check pak změnu přijme pod stejným id úkolu."
+      },
       "work-on-a-branch-in-its-canonical-worktree": {
         "source": "425faadaab",
         "title": "Pracovat na větvi v jediném worktree, kam patří",
