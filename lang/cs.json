@@ -79,7 +79,7 @@
     "doctor": {
       "title": "Repozitář kontroluje sám sebe",
       "act": "SMLOUVA",
-      "vo": "A repozitář kontroluje sám sebe. Majordomus doctor při každém commitu přečte každé pravidlo, každou projekci i každý hook. {{blocking:Words:n}} {{blocking:plural:blokující pravidlo|blokující pravidla|blokujících pravidel}}, každé s validátorem. Nula selhání.",
+      "vo": "A repozitář kontroluje sám sebe. `Majordomus doctor` při každém commitu přečte každé pravidlo, každou projekci i každý hook. {{blocking:Words:n}} {{blocking:plural:blokující pravidlo|blokující pravidla|blokujících pravidel}}, každé s validátorem. Nula selhání.",
       "cues": {
         "rule": "pravidlo",
         "projection": "projekci",
@@ -89,7 +89,7 @@
     "hooks": {
       "title": "Dva hooky na stráži",
       "act": "SMLOUVA",
-      "vo": "Dva hooky stojí na stráži. Každý commit spustí doctor. Každý push spustí smlouvu finish, a když není splněná, push zastaví. Dokud nezačne první úkol, oba mlčí.",
+      "vo": "Dva hooky stojí na stráži. Každý commit spustí `doctor`. Každý push spustí smlouvu `finish`, a když není splněná, push zastaví. Dokud nezačne první úkol, oba mlčí.",
       "cues": {
         "stops": "zastavi",
         "quiet": "mlci"
@@ -131,7 +131,7 @@
     "intent": {
       "title": "Práce začíná záměrem",
       "act": "POSTUP",
-      "vo": "Práce začíná od záměru: co musí platit, a kritérií, která to dokážou. Ze záměrů vznikají milníky, z milníků issues, a plan next určí jedno issue, které vzít teď.",
+      "vo": "Práce začíná od záměru: co musí platit, a kritérií, která to dokážou. Ze záměrů vznikají milníky, z milníků issues, a `plan next` určí jedno issue, které vzít teď.",
       "cues": {
         "intent": "zameru",
         "criteria": "kriteri",
@@ -143,7 +143,7 @@
     "plan": {
       "title": "Stav, odvozený",
       "act": "POSTUP",
-      "vo": "Žádné issue si neukládá svůj stav. Ten se odvozuje z toho, co se s ním stalo: zahájeno, ověřeno, dokončeno, a z důkazů, které každý krok nese. Hotovo je odmítnuto, dokud chybí požadovaný důkaz, a plan next přepočítá to jedno issue, které vzít.",
+      "vo": "Žádné issue si neukládá svůj stav. Ten se odvozuje z toho, co se s ním stalo: zahájeno, ověřeno, dokončeno, a z důkazů, které každý krok nese. Hotovo je odmítnuto, dokud chybí požadovaný důkaz, a `plan next` přepočítá to jedno issue, které vzít.",
       "cues": {
         "derived": "odvozuje",
         "started": "zahajeno",
@@ -956,6 +956,7 @@
     "Any agent": "Jakýkoli agent",
     "Majordomus · a use-case story": "Majordomus · příběh z praxe",
     "more on majordomus.dev": "dalších na majordomus.dev",
+    "Use cases it shows": "Případy užití, které ukazuje",
     "monitor/claim": "nárok"
   },
   "acts": {

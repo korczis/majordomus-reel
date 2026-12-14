@@ -20,11 +20,22 @@ Overrides: `VOICE` (Edge neural voice, default `en-US-AndrewMultilingualNeural`)
 
 `REEL_LANG=cs` renders the cut in Czech: `lang/cs.json` gives each scene its narration, chapter
 title, act and the Czech word each English cue becomes, the voice (`cs-CZ-AntoninNeural`) and every
-on-screen text; terminals, code and commands stay as the tool prints them. Facts are spoken in the
+on-screen text; terminals, code and commands stay as the tool prints them. A command the narration
+names is marked as code with backticks (`` `plan next` ``) in `scenes.json` and in every translation:
+the voice says it plainly, the page sets it as code, and neither `tr` nor the leak detector reads it.
+Text composed in the language already (a story's title and use cases, the use cases a desktop scene
+shows, a label passed through `tr` where the page composes it) carries `data-localised` and is not
+translated a second time. Facts are spoken in the
 cut's own language by `i18n.mjs` (Czech number words with gender, and the noun's form for the count),
 so a translation types no fact either. `node i18n.mjs --check` refuses a scene a language does not
-translate, a cue its narration never says, on-screen text left in English, a stale translation and
-a typed fact (`project.reel-bilingual`); `CHECK=1` with `REEL_LANG` fails on the same at render time.
+translate, a cue its narration never says, on-screen text left in English (the page's own and every
+text its script composes through `window.tr('...')`), a command the English narration marks as code
+that a translation does not, a stale translation and a typed fact (`project.reel-bilingual`);
+`CHECK=1` with `REEL_LANG` fails on the same at render time.
+
+A story's title card lists as many of its use cases as its frame holds and folds the rest into one
+line, "N more": in portrait its address stays above the frame's safe floor, in landscape the column
+keeps the size it was drawn for. The count is measured, never typed.
 
 ```sh
 REEL_LANG=cs SCENES=scenes-short.json BUILD=$PWD/build-cs-short CHECK=1 node render.mjs
@@ -192,8 +203,11 @@ otherwise it says why no check was dispatched, and a missing `gh` never fails th
    `site/test.mjs` in the runner's Google Chrome against the live site;
 3. reads `gh-pages` again: a deploy during the checks voids them.
 
-`yarn test:unit` tests the exemption and both scripts with a fake `gh`; the Unit tests workflow
-runs it on every pull request and on `main`.
+`yarn test:unit` tests the exemption and both scripts with a fake `gh`, the narration's command
+marks and the texts the page composes (`i18n.test.mjs`), and, where puppeteer-core and Chrome are
+installed, `reel.html` itself in a real Chrome (`reel.test.mjs`: the story card folds to its frame,
+localised text is translated once, a command is code); the Unit tests workflow runs it on every
+pull request and on `main`, where the browser tests are skipped.
 
 YouTube Studio, channel UCToRpxVyOCAnIN73ZuyXyMA. A video longer than three minutes is a regular
 video (chapters in the description); the short cut is a Short. Browser automation can upload a

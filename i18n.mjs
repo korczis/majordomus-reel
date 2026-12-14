@@ -103,6 +103,28 @@ export function pageCues(t, facts) {
       [en, norm(fillIn(cs, facts, t.lang).split(/\s+/)[0])]))]));
 }
 
+// ---- command names in the narration -----------------------------------------------------------
+// A command name the narration says is code (`plan next`, `doctor`): marked with backticks in
+// scenes.json and in every translation, said plainly by the voice (unmark), set as code on the
+// page, and never translated. A translation names exactly the commands the English names.
+export const unmark = (vo) => vo.replace(/`/g, '');
+export const codeSpans = (vo) => vo.split('`').filter((_, i) => i % 2 === 1);
+export function codeFindings(scene, en, tr, id) {
+  const out = [];
+  if ((en.match(/`/g) || []).length % 2) out.push(`en: scene ${scene}: an unclosed \` in the narration`);
+  if ((tr.match(/`/g) || []).length % 2) out.push(`${id}: scene ${scene}: an unclosed \` in the narration`);
+  const want = codeSpans(en);
+  const got = codeSpans(tr);
+  const left = [...got];
+  for (const c of want) {
+    const at = left.indexOf(c);
+    if (at >= 0) left.splice(at, 1);
+    else out.push(`${id}: scene ${scene}: the command \`${c}\` the English narration names is not named as code`);
+  }
+  left.forEach((c) => out.push(`${id}: scene ${scene}: \`${c}\` is code here but not in the English narration`));
+  return out;
+}
+
 // ---- the release's catalogue in a language ---------------------------------------------------
 // A category or use case is translated with the fingerprint of the English it was translated
 // from (`source`), so a release that rewords one makes its translation stale, not silently wrong.
@@ -188,6 +210,10 @@ const sceneIds = () => {
   }
   return ids;
 };
+// the texts the page's script composes and passes to `tr` by name (`window.tr('more on ...')`):
+// translated where they are composed, so the scene's DOM, read before, never shows them
+export const scriptedTexts = (html) => [...new Set([...html.matchAll(/\bwindow\.tr\('((?:[^'\\]|\\.)+)'\)/g)]
+  .map((m) => m[1].replace(/\\'/g, "'")))];
 const sectionOf = (html, id) => (html.match(new RegExp(`<section[^>]*\\bid="${id}"[\\s\\S]*?</section>`)) || [''])[0];
 // the body of a function that opens at `at`, by its braces
 const body = (src, at) => {
@@ -250,7 +276,7 @@ async function pageTexts(t, ids) {
     await page.goto(pathToFileURL(join(DIR, 'reel.html')).href, { waitUntil: 'domcontentloaded' });
     return await page.evaluate((only) => {
       const english = [];
-      const skip = '.term, code, [data-type], .mark-big, .mark-cta';
+      const skip = window.LOCALISE_SKIP;
       document.querySelectorAll('.scene').forEach((sc) => {
         if (!only.includes(sc.id)) return;
         const walk = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
@@ -275,6 +301,11 @@ export async function audit(id) {
   const findings = [];
   const add = (kind, text) => findings.push({ kind, text });
   const translated = ids.filter((s) => t.scenes[s]);
+  // the English narration of every scene, for the commands it names
+  const englishVo = {};
+  for (const f of ['scenes.json', 'scenes-short.json']) {
+    JSON.parse(read(f)).forEach((x) => { if (!(x.id in englishVo)) englishVo[x.id] = x.vo || ''; });
+  }
   ids.filter((s) => !t.scenes[s]).forEach((s) => add('scene', `${id}: scene ${s} is not translated`));
   Object.keys(t.scenes).filter((s) => !ids.includes(s))
     .forEach((s) => add('stale', `${id}: scene ${s} no longer exists`));
@@ -305,11 +336,15 @@ export async function audit(id) {
     Object.keys(tr.cues || {}).filter((en) => !cues.includes(en) && !painted.includes(`'${en}'`))
       .forEach((en) => add('stale', `${id}: scene ${s}: cue "${en}" is not read by the scene`));
     for (const x of typedIn(`${tr.vo} ${tr.title}`)) add('typed', `${id}: scene ${s}: typed fact "${x}"`);
+    codeFindings(s, englishVo[s] || '', tr.vo, id).forEach((x) => add('code', x));
   }
   // a story's title card is shown by every story, once the language can tell them
   const { english, misses } = await pageTexts(t, t.catalogue ? [...translated, 'story'] : translated);
   misses.forEach((m) => add('text', `${id}: on-screen text left in English: ${JSON.stringify(m)}`));
-  const seen = new Set(english);
+  const scripted = scriptedTexts(html);
+  scripted.filter((k) => !(k in t.text) && !(t.keep || []).includes(k))
+    .forEach((k) => add('text', `${id}: text the page composes left in English: ${JSON.stringify(k)}`));
+  const seen = new Set([...english, ...scripted]);
   // a canvas or graph label is in a painter's source, perhaps cased there (`n.toUpperCase()`)
   // (a label may be composed: `${pr}\nlink ${3 - i}`; then every word of each line is there)
   const code = `${gen}\n${viz}`.replace(/\\'/g, "'").toLowerCase();
@@ -351,6 +386,7 @@ export async function audit(id) {
     lang: id, findings,
     coverage: { scenes: translated.length, scenes_total: ids.length, scenes_missing: count('scene'),
       cues_unsaid: count('cue'), text_untranslated: count('text'), stale: count('stale'),
+      commands_unmarked: count('code'),
       typed: count('typed'), texts: Object.keys(t.text).length, catalogue_missing: count('catalogue'),
       catalogue: Object.keys((t.catalogue || {}).use_cases || {}).length
         + Object.keys((t.catalogue || {}).categories || {}).length,

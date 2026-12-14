@@ -50,7 +50,7 @@
     "id": "doctor",
     "title": "The repository checks itself",
     "act": "CONTRACT",
-    "vo": "And the repository checks itself. Majordomus doctor reads every rule, every projection and every hook, on every commit. {{blocking:Words}} blocking rules, each with a validator. Zero failures.",
+    "vo": "And the repository checks itself. `Majordomus doctor` reads every rule, every projection and every hook, on every commit. {{blocking:Words}} blocking rules, each with a validator. Zero failures.",
     "min": 12,
     "use_cases": ["gate-ci-on-the-tool-itself", "trust-the-policy-before-reading-it"]
   },
@@ -58,7 +58,7 @@
     "id": "hooks",
     "title": "Two hooks hold the line",
     "act": "CONTRACT",
-    "vo": "Two hooks hold the line. Every commit runs doctor. Every push runs the finish contract, and an unmet one stops the push. Until the first task starts, both stay quiet.",
+    "vo": "Two hooks hold the line. Every commit runs `doctor`. Every push runs the `finish` contract, and an unmet one stops the push. Until the first task starts, both stay quiet.",
     "min": 12,
     "use_cases": ["prove-a-rule-is-enforced", "gate-ci-on-the-tool-itself"]
   },
@@ -88,7 +88,7 @@
   {
     "id": "intent",
     "title": "Work starts from intent",
-    "vo": "Work starts from intent: what must become true, and the criteria that prove it. Intents become milestones, milestones become issues, and plan next names the one issue to take now.",
+    "vo": "Work starts from intent: what must become true, and the criteria that prove it. Intents become milestones, milestones become issues, and `plan next` names the one issue to take now.",
     "min": 13,
     "act": "WORKFLOW",
     "use_cases": ["plan-the-work-as-data", "deliver-issues-in-waves"]
@@ -98,7 +98,7 @@
     "title": "Status, derived",
     "act": "WORKFLOW",
     "min": 13,
-    "vo": "No issue stores its status. It is derived from what happened to it: started, verified, completed, and the evidence each step carries. Done is refused while a required proof is missing, and plan next recomputes the one issue to take.",
+    "vo": "No issue stores its status. It is derived from what happened to it: started, verified, completed, and the evidence each step carries. Done is refused while a required proof is missing, and `plan next` recomputes the one issue to take.",
     "use_cases": ["complete-an-issue-only-with-its-evidence", "plan-the-work-as-data"]
   },
   {

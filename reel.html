@@ -676,6 +676,7 @@
   /* the narration, as it is spoken: said words in ink, the rest waiting in the third grey */
   .narr { margin-top: 36px; font-size: 30px; line-height: 1.42; color: #3a3f47; text-wrap: pretty; }
   .narr .nw.on { color: var(--ink-2); }
+  .narr code { font-family: var(--mono); font-size: .86em; }
   /* the use cases the scene shows, each where it lives on majordomus.dev */
   .uc { margin-top: 40px; border-top: 1px solid var(--line); }
   .uc-hd { margin: 18px 0 6px; font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: .18em;
@@ -1396,11 +1397,14 @@
     return [...out];
   };
   // the on-screen text of every scene the cut shows; terminals, code and typed commands stay as
-  // the tool prints them
+  // the tool prints them, and text composed in the language already (data-localised: a story or
+  // a use case localised by i18n.mjs, a label passed through `tr` when it was composed) is not
+  // translated a second time. One selector, read by i18n.mjs too.
+  window.LOCALISE_SKIP = '.term, code, [data-type], .mark-big, .mark-cta, [data-localised]';
   function localise(ids) {
     if (!LANG) return;
     document.documentElement.lang = LANG.lang;
-    const skip = '.term, code, [data-type], .mark-big, .mark-cta';
+    const skip = window.LOCALISE_SKIP;
     document.querySelectorAll('.scene').forEach((sc) => {
       if (ids && !ids.includes(sc.id)) return;
       const walk = document.createTreeWalker(sc, NodeFilter.SHOW_TEXT);
@@ -1524,7 +1528,9 @@
       if ((F.detail || 0) >= 2 && ids.length) {
         const box = document.createElement('div');
         box.className = 'uc';
-        box.innerHTML = `<div class="uc-hd" data-at="0.9" data-fx="up">Use cases it shows</div>`
+        // the titles come localised (render.mjs, i18n.mjs localiseUseCases), the heading through tr
+        box.dataset.localised = '';
+        box.innerHTML = `<div class="uc-hd" data-at="0.9" data-fx="up">${window.tr('Use cases it shows')}</div>`
           + ids.slice(0, 3).map((id, k) => `<div class="uc-row" data-at="${(1.1 + k * 0.3).toFixed(1)}" `
           + `data-fx="up"><b>${useCases[id].title.replace(/</g, '&lt;')}</b>`
           + `<span>majordomus.dev/use-cases/${id}/</span></div>`).join('');
@@ -1573,6 +1579,8 @@
           vis.style.height = `${H}px`;
           vis.classList.add('drawn');
         } else {
+          // the story card lists what the column holds at the size it was drawn for
+          if (sc.id === 'story') fitStory(() => vis.scrollHeight * Math.min(1, visW / BASE_VIS) <= H);
           const z = Math.min(1, visW / BASE_VIS, H / Math.max(1, vis.scrollHeight));
           vis.style.zoom = z;
           vis.style.height = `${Math.floor(H / z)}px`;
@@ -1612,28 +1620,47 @@
     if (F.width > F.height) splitScenes(F, window.USE_CASES || {});
   }
 
-  // A story's title card (window.STORY, from stories.mjs): its title with the last word set as
-  // the accent, the use cases it shows (five at most, then how many more), and where they live.
+  // A story's title card (window.STORY, from stories.mjs, localised by i18n.mjs): its title with the
+  // last word set as the accent, the use cases it shows, and where they live. As many use cases
+  // as the frame holds are listed (fitStory); the rest fold into one line, "N more".
   function fillStory() {
     const S = window.STORY;
     const card = document.getElementById('story');
     if (!S || !card) return;
     const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
     const words = S.title.split(' ');
-    card.querySelector('.story-title').innerHTML = `${esc(words.slice(0, -1).join(' '))} `
+    const title = card.querySelector('.story-title');
+    title.dataset.localised = '';
+    title.innerHTML = `${esc(words.slice(0, -1).join(' '))} `
       + `<span class="accent">${esc(words[words.length - 1])}.</span>`;
-    const cap = 5;
-    const items = S.use_cases.slice(0, cap).map((u, k) => `<li data-at="${(1.1 + k * 0.42).toFixed(2)}" `
-      + `data-fx="up" data-sfx="tick"><span>${String(k + 1).padStart(2, '0')}</span>${esc(u.title)}</li>`);
-    if (S.use_cases.length > cap) {
-      items.push(`<li class="more" data-at="${(1.1 + cap * 0.42).toFixed(2)}" data-fx="up"><span>+</span>`
-        + `${S.use_cases.length - cap} ${window.tr('more on majordomus.dev')}</li>`);
-    }
-    card.querySelector('.story-list').innerHTML = items.join('');
+    card.querySelector('.story-list').dataset.localised = '';
     const url = card.querySelector('.story-url');
     url.textContent = S.url.replace(/^https:\/\//, '');
-    url.dataset.at = (1.4 + Math.min(cap, S.use_cases.length) * 0.42).toFixed(2);
     url.dataset.fx = 'up';
+    foldStory(S.use_cases.length);
+  }
+  // the first `shown` use cases, then one line for the rest; the address follows the last line
+  function foldStory(shown) {
+    const S = window.STORY;
+    const card = document.getElementById('story');
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const items = S.use_cases.slice(0, shown).map((u, k) => `<li data-at="${(1.1 + k * 0.42).toFixed(2)}" `
+      + `data-fx="up" data-sfx="tick"><span>${String(k + 1).padStart(2, '0')}</span>${esc(u.title)}</li>`);
+    if (S.use_cases.length > shown) {
+      items.push(`<li class="more" data-at="${(1.1 + shown * 0.42).toFixed(2)}" data-fx="up"><span>+</span>`
+        + `${S.use_cases.length - shown} ${window.tr('more on majordomus.dev')}</li>`);
+    }
+    card.querySelector('.story-list').innerHTML = items.join('');
+    card.querySelector('.story-url').dataset.at = (1.4 + shown * 0.42).toFixed(2);
+  }
+  // Fold use cases into "N more" until the card fits the space `fits` measures (the frame's safe
+  // floor in portrait, the column at its drawn size in landscape); at least one stays listed.
+  function fitStory(fits) {
+    const S = window.STORY;
+    const card = document.getElementById('story');
+    if (!S || !card) return;
+    let shown = S.use_cases.length;
+    while (shown > 1 && !fits(card)) foldStory(--shown);
   }
 
   // The narration of a scene as it is voiced: the scene's own words (punctuation and all), each
@@ -1644,6 +1671,9 @@
     const tokens = vo.replace(/\.\.\./g, '\u2026').split(/\s+/).filter(Boolean);
     let k = 0;
     let t = 0;
+    // a command name is marked in the narration (`plan next`): it is set as code, which neither
+    // `tr` nor the leak detector reads, and the voice says it as it is (render.mjs)
+    let code = false;
     narr.innerHTML = '';
     return tokens.map((tok) => {
       const n = norm(tok);
@@ -1656,7 +1686,14 @@
       }
       const span = document.createElement('span');
       span.className = 'nw';
-      span.textContent = tok;
+      tok.split('`').forEach((part, j) => {
+        if (j > 0) code = !code;
+        if (!part) return;
+        if (!code) { span.append(part); return; }
+        const c = document.createElement('code');
+        c.textContent = part;
+        span.append(c);
+      });
       narr.append(span, ' ');
       return { e: span, t };
     });
@@ -1692,6 +1729,18 @@
       while (n && (n.hidden || n.tagName === 'I')) n = n.nextElementSibling;
       if (n) n.style.marginTop = '44px';
     });
+    // portrait: the story card, laid out as it will be shown, keeps its last line above the
+    // frame's safe floor (landscape fits it to its column in layoutFrame)
+    const PF = window.FRAME;
+    if (PF && PF.safe && PF.width <= PF.height) {
+      fitStory((card) => {
+        const shown = card.style.display;
+        card.style.display = 'flex';
+        const bottom = card.querySelector('.story-url').getBoundingClientRect().bottom;
+        card.style.display = shown;
+        return bottom <= PF.height - PF.safe[3];
+      });
+    }
     document.querySelectorAll('[data-fx="count"]').forEach((e) => {
       e.textContent = `${e.dataset.prefix || ''}${Number(e.dataset.to).toLocaleString(LANG ? LANG.locale : 'en-US')}${e.dataset.suffix || ''}`;
     });

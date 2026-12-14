@@ -26,7 +26,13 @@ once as a second film.
   `lang/<id>.json` and nothing else: per scene its narration (`vo`), chapter `title`, `act` and
   `cues` (the word its own voice says for each English cue word), the `voice`, `rate` and
   `locale`, and `text`, every on-screen English string with its translation (`keep` lists those
-  that are the same). Terminals, code, commands and tool output stay as the tool prints them.
+  that are the same). Terminals, code, commands and tool output stay as the tool prints them; a
+  command the narration names is marked as code with backticks, said plainly by the voice and set
+  as code on the page.
+- **One translation path.** A text is translated once: the page's own text by `localise`, a label
+  the script composes by `window.tr` where it composes it, the release's titles by `i18n.mjs`
+  (`localiseStory`, `localiseUseCases`); what arrives in the language already carries
+  `data-localised`, which `localise` (and `i18n.mjs`, through `window.LOCALISE_SKIP`) skips.
 - **Facts in the language's own words.** A translation types no fact: it names them as
   placeholders, and `i18n.mjs` speaks them in the language (Czech number words with gender,
   `{{name:Words:n}}`; the noun's form for the count, `{{name:plural:one|few|many}}`).
@@ -53,8 +59,11 @@ No validator of the Majordomus executable decides this, so the rule carries no
 - `node i18n.mjs --check` (exit 1): a scene of `scenes.json` or `scenes-short.json` a language
   does not translate (or translates without a narration, title or act); a cue, in the scene's
   markup or read by its painter, that the translated narration never says; on-screen text the
-  page leaves in English (the page itself, localised in headless Chrome); a translation of a
-  scene, cue or text that no longer exists; and a fact typed into a translation;
+  page leaves in English (the page itself, localised in headless Chrome), and a text the page's
+  script composes through `window.tr('...')` that the language does not translate; a command the
+  English narration marks as code (`` `plan next` ``) that a translation's narration does not
+  mark the same, or an unclosed mark; a translation of a scene, cue or text that no longer
+  exists; and a fact typed into a translation;
 - `node render.mjs` with `REEL_LANG=<id>`: refuses a scene the file does not translate; with
   `CHECK=1` (exit 1) it also fails on a cue the voice never says and on any text, DOM or canvas,
   left in English;
