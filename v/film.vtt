@@ -1,0 +1,1053 @@
+WEBVTT
+
+1
+00:00:06.354 --> 00:00:09.397
+In real repositories agents drift
+
+2
+00:00:09.401 --> 00:00:12.144
+Rule files that share almost nothing
+
+3
+00:00:12.174 --> 00:00:14.879
+Seventeen checks nobody ran
+
+4
+00:00:14.973 --> 00:00:17.991
+Thirty-two hundred files changed at once
+
+5
+00:00:19.190 --> 00:00:20.866
+Meet Majordomus
+
+6
+00:00:20.895 --> 00:00:23.913
+The supervisory layer for your AI agents
+
+7
+00:00:25.090 --> 00:00:26.974
+When an agent says it's finished
+
+8
+00:00:27.043 --> 00:00:30.190
+Majordomus checks the scope the state
+
+9
+00:00:30.324 --> 00:00:31.427
+and the tests
+
+10
+00:00:31.444 --> 00:00:34.552
+And when anything fails it refuses
+
+11
+00:00:35.742 --> 00:00:38.355
+And every proof leaves a record
+
+12
+00:00:38.372 --> 00:00:41.910
+The test the commit the tree the time
+
+13
+00:00:41.940 --> 00:00:43.407
+and the exact command
+
+14
+00:00:43.437 --> 00:00:45.478
+Provenance not promises
+
+15
+00:00:46.645 --> 00:00:49.427
+A rule is not enforced because it is
+
+16
+00:00:49.041 --> 00:00:50.183
+written down
+
+17
+00:00:50.212 --> 00:00:52.331
+It is enforced when it is declared
+
+18
+00:00:52.166 --> 00:00:53.256
+validated
+
+19
+00:00:53.324 --> 00:00:55.013
+wired into a command
+
+20
+00:00:55.030 --> 00:00:56.498
+fails that command
+
+21
+00:00:56.567 --> 00:01:00.039
+is tested blocks CI and backs a claim
+
+22
+00:01:00.043 --> 00:01:02.579
+Anything less is documentation
+
+23
+00:01:03.766 --> 00:01:06.653
+And the repository checks itself
+
+24
+00:01:06.669 --> 00:01:09.895
+Majordomus doctor reads every rule
+
+25
+00:01:10.068 --> 00:01:12.421
+every projection and every hook
+
+26
+00:01:12.477 --> 00:01:13.996
+on every commit
+
+27
+00:01:14.078 --> 00:01:15.937
+Forty-four blocking rules
+
+28
+00:01:15.992 --> 00:01:17.499
+each with a validator
+
+29
+00:01:17.516 --> 00:01:19.009
+Zero failures
+
+30
+00:01:20.202 --> 00:01:21.708
+Two hooks hold the line
+
+31
+00:01:21.712 --> 00:01:23.844
+Every commit runs doctor
+
+32
+00:01:23.861 --> 00:01:27.099
+Every push runs the finish contract and
+
+33
+00:01:26.894 --> 00:01:29.326
+an unmet one stops the push
+
+34
+00:01:29.316 --> 00:01:32.073
+Until the first task starts both stay
+
+35
+00:01:31.686 --> 00:01:32.646
+quiet
+
+36
+00:01:33.830 --> 00:01:35.779
+It will not sell you a number it
+
+37
+00:01:35.392 --> 00:01:36.626
+never measured
+
+38
+00:01:36.642 --> 00:01:39.230
+Savings come only from recorded pairs of
+
+39
+00:01:38.843 --> 00:01:39.737
+runs
+
+40
+00:01:39.728 --> 00:01:42.120
+with it and without it on the same
+
+41
+00:01:41.733 --> 00:01:44.308
+task and both must pass
+
+42
+00:01:44.311 --> 00:01:47.237
+A run that saves tokens by failing is
+
+43
+00:01:46.838 --> 00:01:48.032
+not a saving
+
+44
+00:01:48.048 --> 00:01:51.222
+And a number typed into prose is refused
+
+45
+00:01:52.402 --> 00:01:54.716
+When a decision is uncertain
+
+46
+00:01:54.798 --> 00:01:56.773
+it is reasoned on the record
+
+47
+00:01:56.777 --> 00:01:58.114
+Evidence first
+
+48
+00:01:58.144 --> 00:01:59.416
+Advisors
+
+49
+00:01:59.420 --> 00:02:02.255
+if any are present and their answers are
+
+50
+00:02:01.998 --> 00:02:04.143
+evidence never verdicts
+
+51
+00:02:04.173 --> 00:02:06.304
+The conclusion stays for the next
+
+52
+00:02:05.917 --> 00:02:07.229
+session to read
+
+53
+00:02:08.393 --> 00:02:10.277
+Install it with one line
+
+54
+00:02:10.294 --> 00:02:12.334
+Initialise your repository
+
+55
+00:02:12.351 --> 00:02:14.274
+Then start a task with a scope
+
+56
+00:02:14.317 --> 00:02:15.798
+and let your agents work
+
+57
+00:02:16.981 --> 00:02:18.605
+Work starts from intent
+
+58
+00:02:18.712 --> 00:02:20.441
+what must become true
+
+59
+00:02:20.509 --> 00:02:22.524
+and the criteria that prove it
+
+60
+00:02:22.541 --> 00:02:24.672
+Intents become milestones
+
+61
+00:02:24.637 --> 00:02:27.941
+milestones become issues and plan next
+
+62
+00:02:27.697 --> 00:02:29.724
+names the one issue to take now
+
+63
+00:02:30.910 --> 00:02:33.081
+No issue stores its status
+
+64
+00:02:33.097 --> 00:02:35.411
+It is derived from what happened to it
+
+65
+00:02:35.402 --> 00:02:37.976
+started verified completed
+
+66
+00:02:38.136 --> 00:02:40.620
+and the evidence each step carries
+
+67
+00:02:40.636 --> 00:02:43.224
+Done is refused while a required proof
+
+68
+00:02:43.006 --> 00:02:44.161
+is missing
+
+69
+00:02:44.165 --> 00:02:46.987
+and plan next recomputes the one issue
+
+70
+00:02:46.600 --> 00:02:47.534
+to take
+
+71
+00:02:48.738 --> 00:02:49.958
+Every session
+
+72
+00:02:49.923 --> 00:02:51.221
+starts briefed
+
+73
+00:02:51.238 --> 00:02:52.328
+The task
+
+74
+00:02:52.344 --> 00:02:55.192
+its scope the last handover's next
+
+75
+00:02:54.792 --> 00:02:55.648
+action
+
+76
+00:02:55.652 --> 00:02:57.198
+who else is working
+
+77
+00:02:57.266 --> 00:02:59.112
+and what the release still owes
+
+78
+00:02:59.128 --> 00:03:00.765
+Nothing to rediscover
+
+79
+00:03:01.934 --> 00:03:03.714
+Context is a tree
+
+80
+00:03:03.731 --> 00:03:06.344
+Each agent reads the documents from the
+
+81
+00:03:05.944 --> 00:03:08.779
+root down to the path it works on
+
+82
+00:03:08.809 --> 00:03:12.099
+The nearest adds to its ancestors and
+
+83
+00:03:11.712 --> 00:03:14.065
+siblings never see each other
+
+84
+00:03:14.069 --> 00:03:15.081
+Nothing more
+
+85
+00:03:15.137 --> 00:03:16.526
+and nothing less
+
+86
+00:03:17.698 --> 00:03:20.233
+One policy writes every agent's
+
+87
+00:03:19.833 --> 00:03:21.027
+instructions
+
+88
+00:03:21.044 --> 00:03:23.866
+Tasks live in the repository not in a
+
+89
+00:03:23.479 --> 00:03:24.725
+chat window
+
+90
+00:03:25.889 --> 00:03:30.312
+Claude Code Codex Gemini Zed Antigravity
+
+91
+00:03:30.160 --> 00:03:33.685
+bb or any client that speaks MCP
+
+92
+00:03:33.701 --> 00:03:36.171
+Each reads its own projection of the
+
+93
+00:03:35.771 --> 00:03:37.135
+same policy
+
+94
+00:03:38.330 --> 00:03:39.954
+Models are declared data
+
+95
+00:03:39.970 --> 00:03:43.118
+Anthropic and OpenAI in the cloud
+
+96
+00:03:43.186 --> 00:03:46.178
+Ollama and LM Studio on your own machine
+
+97
+00:03:46.181 --> 00:03:48.001
+Routing picks one by need
+
+98
+00:03:48.017 --> 00:03:50.644
+Ask for local only and it answers
+
+99
+00:03:50.699 --> 00:03:52.363
+nothing qualifies
+
+100
+00:03:52.366 --> 00:03:53.547
+Never a guess
+
+101
+00:03:54.729 --> 00:03:57.472
+Every operation is declared once
+
+102
+00:03:57.515 --> 00:04:02.004
+The command line the HTTP API the MCP
+
+103
+00:04:01.617 --> 00:04:05.168
+tools the OpenAPI document the docs and
+
+104
+00:04:04.768 --> 00:04:06.639
+the skills are generated from it
+
+105
+00:04:06.708 --> 00:04:09.426
+and a check fails the moment one drifts
+
+106
+00:04:10.602 --> 00:04:12.056
+Versions are measured
+
+107
+00:04:12.138 --> 00:04:13.319
+not claimed
+
+108
+00:04:13.336 --> 00:04:15.715
+Every release compares the public
+
+109
+00:04:15.315 --> 00:04:17.161
+surface with the last one
+
+110
+00:04:17.190 --> 00:04:19.166
+Something gone is a major
+
+111
+00:04:19.169 --> 00:04:21.106
+something new is a minor
+
+112
+00:04:21.110 --> 00:04:23.463
+and nothing changed owes nothing
+
+113
+00:04:23.492 --> 00:04:24.830
+The changelog
+
+114
+00:04:24.781 --> 00:04:26.158
+writes itself
+
+115
+00:04:27.350 --> 00:04:29.599
+No ordinary command builds
+
+116
+00:04:29.628 --> 00:04:31.656
+When the executable is stale
+
+117
+00:04:31.738 --> 00:04:34.703
+a command stops with exit twelve and
+
+118
+00:04:34.316 --> 00:04:36.513
+names the one build to run
+
+119
+00:04:36.634 --> 00:04:38.661
+or a release of the same generation
+
+120
+00:04:38.261 --> 00:04:39.377
+answers for it
+
+121
+00:04:39.381 --> 00:04:41.747
+A version string is not a build
+
+122
+00:04:41.790 --> 00:04:44.390
+Hooks and gates call the built tool
+
+123
+00:04:44.446 --> 00:04:47.750
+never cargo so a push no longer compiles
+
+124
+00:04:47.350 --> 00:04:48.531
+in its gates
+
+125
+00:04:49.738 --> 00:04:52.143
+One shared server per repository
+
+126
+00:04:52.186 --> 00:04:54.903
+The first client starts it every next
+
+127
+00:04:54.503 --> 00:04:58.028
+one attaches and each sees the others
+
+128
+00:04:58.045 --> 00:05:01.518
+The same server answers over HTTP with
+
+129
+00:05:01.118 --> 00:05:03.132
+Swagger and the Cockpit
+
+130
+00:05:04.313 --> 00:05:06.523
+And a person sees all of it in
+
+131
+00:05:06.123 --> 00:05:07.213
+the Cockpit
+
+132
+00:05:07.242 --> 00:05:08.632
+The same server
+
+133
+00:05:08.610 --> 00:05:10.103
+the same registry
+
+134
+00:05:10.120 --> 00:05:11.679
+rendered for a person
+
+135
+00:05:11.682 --> 00:05:13.606
+with nothing of its own to drift
+
+136
+00:05:14.773 --> 00:05:17.178
+A deployment is declared once
+
+137
+00:05:17.195 --> 00:05:18.727
+It names its provider
+
+138
+00:05:18.744 --> 00:05:21.279
+and every file the provider reads is
+
+139
+00:05:20.892 --> 00:05:22.165
+derived from it
+
+140
+00:05:22.169 --> 00:05:25.029
+What ships is assembled at one commit
+
+141
+00:05:25.189 --> 00:05:26.839
+never the repository
+
+142
+00:05:26.856 --> 00:05:29.860
+the inputs the executable built there
+
+143
+00:05:29.721 --> 00:05:31.514
+and the site built there too
+
+144
+00:05:31.517 --> 00:05:34.548
+A site from any other commit is refused
+
+145
+00:05:35.734 --> 00:05:37.267
+Before they share a board
+
+146
+00:05:37.283 --> 00:05:39.102
+runtimes find each other
+
+147
+00:05:39.119 --> 00:05:41.446
+A signed beacon on the local network a
+
+148
+00:05:41.333 --> 00:05:43.634
+rendezvous hub further out
+
+149
+00:05:43.650 --> 00:05:46.056
+Every one is checked before it is heard
+
+150
+00:05:46.072 --> 00:05:47.983
+and none carries a secret
+
+151
+00:05:49.146 --> 00:05:52.228
+Before work starts every worker writes
+
+152
+00:05:51.841 --> 00:05:54.324
+on the blackboard what it intends and
+
+153
+00:05:53.937 --> 00:05:56.316
+the paths it expects to touch
+
+154
+00:05:56.294 --> 00:05:58.048
+A claim not a lock
+
+155
+00:05:58.065 --> 00:06:00.626
+Overlaps surface the moment they are
+
+156
+00:06:00.239 --> 00:06:00.978
+written
+
+157
+00:06:02.150 --> 00:06:05.701
+Claude Codex and Gemini share one board
+
+158
+00:06:05.717 --> 00:06:07.602
+When two reach for the same file
+
+159
+00:06:07.658 --> 00:06:09.867
+you hear about it before the merge
+
+160
+00:06:11.063 --> 00:06:13.090
+The board says who is working now
+
+161
+00:06:13.120 --> 00:06:14.848
+Git says what was already built
+
+162
+00:06:14.878 --> 00:06:17.127
+Before a new module is written
+
+163
+00:06:17.222 --> 00:06:19.861
+every branch local and remote
+
+164
+00:06:19.995 --> 00:06:22.609
+is asked what already claims its paths
+
+165
+00:06:22.625 --> 00:06:24.692
+And a decision number another branch
+
+166
+00:06:24.292 --> 00:06:27.153
+already carries is refused at commit
+
+167
+00:06:28.337 --> 00:06:30.703
+When work must not overlap across
+
+168
+00:06:30.303 --> 00:06:31.432
+machines
+
+169
+00:06:31.436 --> 00:06:33.372
+it is claimed exclusively
+
+170
+00:06:33.389 --> 00:06:35.807
+A second session is refused
+
+171
+00:06:35.785 --> 00:06:37.825
+and told which claim it meets
+
+172
+00:06:37.855 --> 00:06:40.403
+When two machines claim in the same
+
+173
+00:06:40.003 --> 00:06:40.976
+heartbeat
+
+174
+00:06:41.032 --> 00:06:43.893
+every runtime names the same winner
+
+175
+00:06:43.949 --> 00:06:45.455
+never the last packet
+
+176
+00:06:45.485 --> 00:06:47.773
+A holder that stops beating loses its
+
+177
+00:06:47.386 --> 00:06:48.203
+claim
+
+178
+00:06:49.394 --> 00:06:52.007
+Parallel work needs parallel trees
+
+179
+00:06:52.037 --> 00:06:55.184
+Every branch has exactly one worktree
+
+180
+00:06:55.201 --> 00:06:56.538
+derived from git
+
+181
+00:06:56.581 --> 00:06:58.921
+the primary checkout keeps the trunk
+
+182
+00:06:58.821 --> 00:07:01.057
+every other branch lives beside it
+
+183
+00:07:01.021 --> 00:07:03.999
+A commit from the wrong place is refused
+
+184
+00:07:05.182 --> 00:07:06.858
+Work moves through seats
+
+185
+00:07:06.887 --> 00:07:09.475
+One seat lands green work in combined
+
+186
+00:07:09.075 --> 00:07:10.009
+tops
+
+187
+00:07:10.051 --> 00:07:12.821
+One releases whenever master is ahead of
+
+188
+00:07:12.421 --> 00:07:13.668
+the last tag
+
+189
+00:07:13.684 --> 00:07:15.998
+Repair lanes bring stale branches
+
+190
+00:07:15.598 --> 00:07:16.376
+current
+
+191
+00:07:16.406 --> 00:07:19.058
+and each worker holds one issue
+
+192
+00:07:19.062 --> 00:07:20.803
+A seat is a claim
+
+193
+00:07:20.807 --> 00:07:23.316
+so it falls vacant when its holder stops
+
+194
+00:07:22.929 --> 00:07:23.785
+beating
+
+195
+00:07:24.991 --> 00:07:27.448
+Pull requests land as a train
+
+196
+00:07:27.478 --> 00:07:30.065
+Each link is stacked on the one below
+
+197
+00:07:30.069 --> 00:07:32.500
+and every link's checks run at the same
+
+198
+00:07:32.100 --> 00:07:32.891
+time
+
+199
+00:07:32.907 --> 00:07:34.922
+One run pays for several
+
+200
+00:07:34.939 --> 00:07:37.370
+A link merges only after the one it
+
+201
+00:07:36.983 --> 00:07:40.300
+names and git decides it is safe never
+
+202
+00:07:39.900 --> 00:07:40.938
+the stacking
+
+203
+00:07:42.110 --> 00:07:44.840
+The mesh spans every machine you work on
+
+204
+00:07:44.870 --> 00:07:46.221
+The desktop at home
+
+205
+00:07:46.250 --> 00:07:49.463
+The rack in the datacenter behind a TLS
+
+206
+00:07:49.063 --> 00:07:49.749
+hub
+
+207
+00:07:49.779 --> 00:07:52.640
+The whole fleet across the company on a
+
+208
+00:07:52.240 --> 00:07:53.577
+private network
+
+209
+00:07:54.765 --> 00:07:57.456
+Every build goes through the mesh cache
+
+210
+00:07:57.460 --> 00:07:59.318
+What one machine compiled
+
+211
+00:07:59.309 --> 00:08:02.378
+the next one reuses and nobody sets a
+
+212
+00:08:01.978 --> 00:08:02.977
+variable
+
+213
+00:08:03.007 --> 00:08:04.475
+When the store is down
+
+214
+00:08:04.465 --> 00:08:07.157
+the build stays local and says why
+
+215
+00:08:07.174 --> 00:08:09.618
+A script that goes around the cache is
+
+216
+00:08:09.231 --> 00:08:10.959
+refused by a gate
+
+217
+00:08:12.137 --> 00:08:14.125
+Every message is signed with the
+
+218
+00:08:13.725 --> 00:08:15.857
+machine's own key
+
+219
+00:08:15.887 --> 00:08:18.279
+No one is trusted until you list them
+
+220
+00:08:18.283 --> 00:08:21.886
+A public address is reached over HTTPS
+
+221
+00:08:21.603 --> 00:08:22.406
+only
+
+222
+00:08:22.423 --> 00:08:24.945
+And nothing a peer sends is ever
+
+223
+00:08:24.546 --> 00:08:25.649
+executed
+
+224
+00:08:26.834 --> 00:08:28.965
+Sessions talk to each other through the
+
+225
+00:08:28.578 --> 00:08:29.629
+mesh
+
+226
+00:08:29.659 --> 00:08:31.270
+One asks for a review
+
+227
+00:08:31.287 --> 00:08:33.158
+another answers it from a different
+
+228
+00:08:32.758 --> 00:08:33.666
+machine
+
+229
+00:08:33.670 --> 00:08:36.296
+A handover published tonight is consumed
+
+230
+00:08:35.896 --> 00:08:38.692
+tomorrow wherever the work resumes
+
+231
+00:08:39.886 --> 00:08:43.294
+One stream follows every session claim
+
+232
+00:08:43.284 --> 00:08:45.937
+handover and review on every linked
+
+233
+00:08:45.537 --> 00:08:46.445
+machine
+
+234
+00:08:46.422 --> 00:08:48.697
+with the merges and the GitHub runs
+
+235
+00:08:48.297 --> 00:08:49.374
+beside them
+
+236
+00:08:49.352 --> 00:08:51.978
+What names you comes first and the noise
+
+237
+00:08:51.578 --> 00:08:52.916
+is folded away
+
+238
+00:08:54.090 --> 00:08:55.727
+Close the laptop tonight
+
+239
+00:08:55.756 --> 00:08:58.930
+Tomorrow any agent picks up the handover
+
+240
+00:08:58.959 --> 00:09:00.857
+exactly where the work stopped
+
+241
+00:09:02.090 --> 00:09:04.117
+And what a session learns outlives it
+
+242
+00:09:03.717 --> 00:09:04.508
+too
+
+243
+00:09:04.525 --> 00:09:07.268
+Decisions become records a hundred and
+
+244
+00:09:06.881 --> 00:09:09.859
+seventy-two architecture decisions so
+
+245
+00:09:09.459 --> 00:09:10.406
+far
+
+246
+00:09:10.410 --> 00:09:13.050
+Knowledge is derived at the end of every
+
+247
+00:09:12.663 --> 00:09:14.742
+session without a model
+
+248
+00:09:14.837 --> 00:09:16.917
+and a person promotes what deserves to
+
+249
+00:09:16.530 --> 00:09:17.464
+stay
+
+250
+00:09:18.646 --> 00:09:20.439
+What is yours stays yours
+
+251
+00:09:20.469 --> 00:09:23.290
+Session state lives in the local half of
+
+252
+00:09:22.890 --> 00:09:25.022
+the layer which git ignores
+
+253
+00:09:25.052 --> 00:09:28.017
+Handovers checkpoints and open sessions
+
+254
+00:09:27.617 --> 00:09:30.374
+are written readable by their owner only
+
+255
+00:09:30.430 --> 00:09:32.665
+and none of them is ever committed
+
+256
+00:09:33.858 --> 00:09:36.146
+Not your repository to change
+
+257
+00:09:36.162 --> 00:09:38.763
+Personal mode keeps the whole layer in
+
+258
+00:09:38.376 --> 00:09:39.427
+your clone
+
+259
+00:09:39.457 --> 00:09:41.836
+and the team's tree stays byte for byte
+
+260
+00:09:41.449 --> 00:09:42.578
+what they committed
+
+261
+00:09:43.858 --> 00:09:45.417
+It runs on your machine
+
+262
+00:09:45.472 --> 00:09:46.953
+never calls a model
+
+263
+00:09:46.944 --> 00:09:48.581
+and works with any agent

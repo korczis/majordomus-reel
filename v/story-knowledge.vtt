@@ -1,0 +1,221 @@
+WEBVTT
+
+1
+00:00:00.341 --> 00:00:02.082
+Repository knowledge
+
+2
+00:00:02.098 --> 00:00:04.282
+What the repository declares about
+
+3
+00:00:03.882 --> 00:00:04.933
+itself
+
+4
+00:00:04.989 --> 00:00:07.147
+sources nodes
+
+5
+00:00:07.125 --> 00:00:08.944
+edges the plan
+
+6
+00:00:09.052 --> 00:00:10.259
+and searching them
+
+7
+00:00:11.462 --> 00:00:13.776
+When a decision is uncertain
+
+8
+00:00:13.857 --> 00:00:15.833
+it is reasoned on the record
+
+9
+00:00:15.837 --> 00:00:17.174
+Evidence first
+
+10
+00:00:17.204 --> 00:00:18.476
+Advisors
+
+11
+00:00:18.480 --> 00:00:21.315
+if any are present and their answers are
+
+12
+00:00:21.058 --> 00:00:23.203
+evidence never verdicts
+
+13
+00:00:23.232 --> 00:00:25.364
+The conclusion stays for the next
+
+14
+00:00:24.977 --> 00:00:26.289
+session to read
+
+15
+00:00:27.453 --> 00:00:29.077
+Work starts from intent
+
+16
+00:00:29.184 --> 00:00:30.913
+what must become true
+
+17
+00:00:30.981 --> 00:00:32.996
+and the criteria that prove it
+
+18
+00:00:33.013 --> 00:00:35.144
+Intents become milestones
+
+19
+00:00:35.109 --> 00:00:38.413
+milestones become issues and plan next
+
+20
+00:00:38.169 --> 00:00:40.196
+names the one issue to take now
+
+21
+00:00:41.382 --> 00:00:43.553
+No issue stores its status
+
+22
+00:00:43.569 --> 00:00:45.883
+It is derived from what happened to it
+
+23
+00:00:45.874 --> 00:00:48.448
+started verified completed
+
+24
+00:00:48.608 --> 00:00:51.092
+and the evidence each step carries
+
+25
+00:00:51.108 --> 00:00:53.696
+Done is refused while a required proof
+
+26
+00:00:53.478 --> 00:00:54.633
+is missing
+
+27
+00:00:54.637 --> 00:00:57.459
+and plan next recomputes the one issue
+
+28
+00:00:57.072 --> 00:00:58.006
+to take
+
+29
+00:00:59.210 --> 00:01:00.990
+Context is a tree
+
+30
+00:01:01.007 --> 00:01:03.620
+Each agent reads the documents from the
+
+31
+00:01:03.220 --> 00:01:06.055
+root down to the path it works on
+
+32
+00:01:06.085 --> 00:01:09.375
+The nearest adds to its ancestors and
+
+33
+00:01:08.988 --> 00:01:11.341
+siblings never see each other
+
+34
+00:01:11.345 --> 00:01:12.357
+Nothing more
+
+35
+00:01:12.413 --> 00:01:13.802
+and nothing less
+
+36
+00:01:14.974 --> 00:01:18.382
+One stream follows every session claim
+
+37
+00:01:18.372 --> 00:01:21.025
+handover and review on every linked
+
+38
+00:01:20.625 --> 00:01:21.533
+machine
+
+39
+00:01:21.510 --> 00:01:23.785
+with the merges and the GitHub runs
+
+40
+00:01:23.385 --> 00:01:24.462
+beside them
+
+41
+00:01:24.440 --> 00:01:27.066
+What names you comes first and the noise
+
+42
+00:01:26.666 --> 00:01:28.004
+is folded away
+
+43
+00:01:29.178 --> 00:01:31.205
+And what a session learns outlives it
+
+44
+00:01:30.805 --> 00:01:31.596
+too
+
+45
+00:01:31.613 --> 00:01:34.356
+Decisions become records a hundred and
+
+46
+00:01:33.969 --> 00:01:36.947
+seventy-two architecture decisions so
+
+47
+00:01:36.547 --> 00:01:37.494
+far
+
+48
+00:01:37.498 --> 00:01:40.138
+Knowledge is derived at the end of every
+
+49
+00:01:39.751 --> 00:01:41.830
+session without a model
+
+50
+00:01:41.925 --> 00:01:44.005
+and a person promotes what deserves to
+
+51
+00:01:43.618 --> 00:01:44.552
+stay
+
+52
+00:01:45.721 --> 00:01:47.605
+Install it with one line
+
+53
+00:01:47.622 --> 00:01:49.662
+Initialise your repository
+
+54
+00:01:49.679 --> 00:01:51.602
+Then start a task with a scope
+
+55
+00:01:51.645 --> 00:01:53.126
+and let your agents work
