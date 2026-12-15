@@ -1,6 +1,8 @@
 # The site's own scripts that need no render and no network: the aborted-request exemption of the
 # browser gate (site/aborts.mjs) and the Verify production plumbing (site/await-production.sh,
-# site/dispatch-verify.sh), on every pull request and on main.
+# site/dispatch-verify.sh), and the narration's command marks (i18n.test.mjs), on every pull
+# request and on main. reel.test.mjs needs puppeteer-core and Chrome, which this job does not
+# install, so it skips here and runs wherever they are (the render's CHECK=1 is the full gate).
 name: Unit tests
 
 on:

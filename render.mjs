@@ -10,7 +10,7 @@ import puppeteer from 'puppeteer-core';
 import { synthesize, writeWav } from './synth.mjs';
 import { derive, check, fill, uses, catalogue } from './facts.mjs';
 import { stories, storyScenes, posterMoments, OPEN, CLOSE } from './stories.mjs';
-import { fillIn, pageCues, localiseStory, localiseUseCases, actIn } from './i18n.mjs';
+import { fillIn, pageCues, localiseStory, localiseUseCases, actIn, unmark } from './i18n.mjs';
 
 const DIR = dirname(fileURLToPath(import.meta.url));
 const FPS = Number(process.env.FPS || 30);
@@ -68,8 +68,13 @@ const spoken = LANG ? authored.map((s) => {
   const act = story && CLOSE.includes(s.id) ? actIn(LANG, 'START') : t.act ?? actIn(LANG, s.act);
   return { ...s, vo: t.vo, title: t.title || s.title, act };
 }) : authored;
-// the facts in the cut's own language: numbers as its narrator says them (i18n.mjs)
-const scenes = spoken.map((s) => ({ ...s, vo: LANG ? fillIn(s.vo, facts, LANG.lang) : fill(s.vo, facts) }));
+// the facts in the cut's own language: numbers as its narrator says them (i18n.mjs); a command
+// name marked as code in the narration (`plan next`) is said plainly (`vo`) and shown as code
+// (`marked`, the page's narration), never translated
+const scenes = spoken.map((s) => {
+  const marked = LANG ? fillIn(s.vo, facts, LANG.lang) : fill(s.vo, facts);
+  return { ...s, vo: unmark(marked), marked };
+});
 const langPage = LANG && { lang: LANG.lang, locale: LANG.locale, text: LANG.text, keep: LANG.keep,
   cues: pageCues(LANG, facts) };
 // the cut records the facts it states, its format and its story: `facts.mjs --same` compares
@@ -191,7 +196,7 @@ for (let w = 0; w < WORKERS; w++) {
   timeline = await page.evaluate((d) => window.setup(d), {
     durations, words, chunks, ids: scenes.map((sc) => sc.id), titles: scenes.map((sc) => sc.title || sc.id),
     acts: scenes.map((sc) => sc.act || ''), useCases: scenes.map((sc) => sc.use_cases || []),
-    vos: scenes.map((sc) => sc.vo),
+    vos: scenes.map((sc) => sc.marked),
   });
   pages.push(page);
 }
